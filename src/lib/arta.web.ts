@@ -1,4 +1,4 @@
-import type { ArtaLogin, ArtaReturn } from "./arta";
+import type { ArtaLogin, ArtaReturn, Pending } from "./arta";
 import { leaveTo } from "./leave";
 import { PROVIDERS, type Provider } from "./providers";
 
@@ -23,7 +23,8 @@ export async function goToArta(
   provider: Provider,
   { authorizeUrl, clientId }: ArtaLogin,
   connecting: string | null,
-  leave = leaveTo
+  leave = leaveTo,
+  pending: Pending | null = null
 ) {
   const state = random();
   const verifier = random();
@@ -33,7 +34,7 @@ export async function goToArta(
   );
   sessionStorage.setItem(
     KEY,
-    JSON.stringify({ provider, state, verifier, connecting })
+    JSON.stringify({ provider, state, verifier, connecting, pending })
   );
   const address = new URL(authorizeUrl);
   address.search = new URLSearchParams({
@@ -55,6 +56,7 @@ const NOTHING: ArtaReturn = {
   gaveUp: false,
   failed: false,
   connecting: null,
+  pending: null,
 };
 
 let taken: { state: string | null; answer: ArtaReturn } | null = null;
@@ -94,6 +96,7 @@ function read(found: URLSearchParams): ArtaReturn {
       gaveUp: found.get("error") === "access_denied",
       failed: !code && found.get("error") !== "access_denied",
       connecting: begun.connecting,
+      pending: begun.pending ?? null,
     } as ArtaReturn;
   } catch {
     return NOTHING;

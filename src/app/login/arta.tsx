@@ -1,17 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { AskForMore, isAboutLimits } from "@/components/AskForMore";
-import {
-  AuthScreen,
-  PasswordField,
-  TextLink,
-} from "@/components/auth/AuthScreen";
-import { Button, Loading, Notice, Text } from "@/components/ui";
+import { AuthScreen } from "@/components/auth/AuthScreen";
+import { ProveIt } from "@/components/auth/ProveIt";
+import { Button, Loading, Notice } from "@/components/ui";
 import { graphql, mutations } from "@/lib/api";
-import { goToArta, takeArtaReturn } from "@/lib/arta";
-import { useLoginOptions, useSomeHave } from "@/lib/data";
+import { goToArta, takeArtaReturn, type Pending } from "@/lib/arta";
+import { useLoginOptions } from "@/lib/data";
 import { leaveForGood } from "@/lib/leave";
 import { NAMES } from "@/lib/providers";
 import { useSession } from "@/lib/session";
@@ -21,26 +18,28 @@ interface Answer {
   login: { accessToken: string } | null;
   ticket: string | null;
   email: string | null;
+  ways: string[] | null;
 }
 
 /** Where ARTA, Google, Apple and GitHub come back to. */
 export default function BackFromArta() {
   const { t } = useTranslation();
-  const [{ provider, isNew, input, gaveUp, failed, connecting }] =
+  const [{ provider, isNew, input, gaveUp, failed, connecting, pending }] =
     useState(takeArtaReturn);
   const who = NAMES[provider];
   const { token, account, enter } = useSession();
-  const [password, setPassword] = useState("");
-  const sendsEmails = useSomeHave("emails");
 
   const finish = useCallback(
     async (login: { accessToken: string }) => {
       await enter(login.accessToken);
-      if (connecting !== null) toast.show(t("arta.connected", { who }), "info");
+      // The one that was waiting, when another login showed that the account is theirs
+      const joined = NAMES[pending?.provider ?? provider];
+      if (connecting !== null || pending)
+        toast.show(t("arta.connected", { who: joined }), "info");
       // The login page knows where the person was
       router.replace(connecting === null ? "/login" : "/account");
     },
-    [connecting, enter, t, who]
+    [connecting, enter, pending, provider, t]
   );
 
   const isRead = token !== undefined;
@@ -54,6 +53,13 @@ export default function BackFromArta() {
     staleTime: Infinity,
     gcTime: Infinity,
     queryFn: async () => {
+      if (pending) {
+        const { connectArta } = await graphql<{
+          connectArta: { accessToken: string };
+        }>(mutations.connectArta, { ticket: pending.ticket, input });
+        await finish(connectArta);
+        return null;
+      }
       const { openWithArta } = await graphql<{ openWithArta: Answer }>(
         mutations.openWithArta,
         { input },
@@ -63,16 +69,6 @@ export default function BackFromArta() {
       return openWithArta;
     },
   });
-  const joining = useMutation({
-    mutationFn: async () => {
-      const { connectArta } = await graphql<{
-        connectArta: { accessToken: string };
-      }>(mutations.connectArta, { ticket: opening.data?.ticket, password });
-      await finish(connectArta);
-    },
-    onError: (problem) => toast.show(problem.message),
-  });
-
   const options = useLoginOptions();
   useEffect(() => {
     if (!isNew || !isRead || !options) return;
@@ -91,45 +87,25 @@ export default function BackFromArta() {
   const back = () =>
     router.replace(connecting !== null && token ? "/account" : "/login");
 
-  if (opening.data?.ticket) {
-    const join = () => {
-      if (password && !joining.isPending) joining.mutate();
-    };
+  const found = opening.data;
+  const waiting: Pending | null = found?.ticket
+    ? {
+        ticket: found.ticket,
+        email: found.email ?? "",
+        ways: found.ways ?? ["password"],
+        provider,
+      }
+    : pending;
+  // Back from the other login, and it didn't show that the account is theirs
+  if (waiting && !isOther && (waiting !== pending || problem)) {
     return (
-      <AuthScreen
-        title={connecting === null ? t("arta.alreadyHere") : t("arta.isItYou")}
-        subtitle={
-          connecting === null
-            ? t("arta.alreadyHereWhy", { who, email: opening.data.email })
-            : t("arta.isItYouWhy", { who, email: opening.data.email })
-        }
-      >
-        <PasswordField
-          label={t("arta.passwordHere")}
-          autoComplete="current-password"
-          value={password}
-          onChangeText={setPassword}
-          onSubmitEditing={join}
-        />
-        <Button
-          kind="main"
-          roomy
-          label={t("arta.connectBoth")}
-          disabled={!password}
-          busy={joining.isPending}
-          onPress={join}
-        />
-        {sendsEmails && (
-          <TextLink
-            label={t("auth.forgot")}
-            onPress={() => router.push("/forgot-password")}
-          />
-        )}
-        <TextLink
-          label={connecting === null ? t("auth.backToLogIn") : t("arta.back")}
-          onPress={back}
-        />
-      </AuthScreen>
+      <ProveIt
+        pending={waiting}
+        connecting={connecting}
+        problem={problem}
+        onDone={finish}
+        onBack={back}
+      />
     );
   }
   return (

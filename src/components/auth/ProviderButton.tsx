@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useFonts } from "expo-font";
 import { ProviderIcon } from "@/components/auth/ProviderIcon";
 import { Button } from "@/components/ui";
-import { goToArta, type ArtaLogin } from "@/lib/arta";
+import { goToArta, type ArtaLogin, type Pending } from "@/lib/arta";
 import { BRANDS } from "@/lib/brands";
 import { NAMES, type Provider } from "@/lib/providers";
 import { useMode } from "@/lib/theme";
@@ -16,14 +16,15 @@ const GOOGLE_FONT = "GoogleSans-Medium";
 export function useGoTo(
   provider: Provider,
   login: ArtaLogin,
-  connecting: string | null
+  connecting: string | null,
+  pending: Pending | null = null
 ) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
     try {
-      await goToArta(provider, login, connecting);
+      await goToArta(provider, login, connecting, undefined, pending);
     } catch {
       toast.show(t("arta.cantOpen", { who: NAMES[provider] }));
       setBusy(false);
@@ -39,13 +40,18 @@ export function ProviderButton({
   login,
   label,
   roomy,
+  connecting = null,
+  pending = null,
 }: {
   provider: Provider;
   login: ArtaLogin;
   label: string;
   roomy?: boolean;
+  connecting?: string | null;
+  /** What this login is going to connect */
+  pending?: Pending | null;
 }) {
-  const { go, busy } = useGoTo(provider, login, null);
+  const { go, busy } = useGoTo(provider, login, connecting, pending);
   const mode = useMode();
   const [hasFont] = useFonts(
     provider === "google"

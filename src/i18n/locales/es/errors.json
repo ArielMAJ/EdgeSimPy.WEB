@@ -76,5 +76,8 @@
   "registrationClosed": "Los nuevos registros no están disponibles en este momento.",
   "notInvited": "Este correo no está autorizado para registrarse.",
   "notAllowed": "Esta cuenta no está autorizada para acceder a la plataforma.",
-  "tooManyPeople": "Acceso no disponible temporalmente debido a la alta demanda. Intente de nuevo en unos minutos."
+  "tooManyPeople": "Acceso no disponible temporalmente debido a la alta demanda. Intente de nuevo en unos minutos.",
+  "wrongCode": "Código incorrecto.",
+  "codeOver": "Este código expiró. Solicite otro.",
+  "anotherAccount": "Esta cuenta no está conectada a la que está registrada aquí. Use aquella con la que inició sesión antes."
 }

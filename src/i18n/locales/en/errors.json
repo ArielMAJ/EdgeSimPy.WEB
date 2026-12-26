@@ -76,5 +76,8 @@
   "registrationClosed": "New registrations are currently unavailable.",
   "notInvited": "This email is not authorized to register.",
   "notAllowed": "This account is not authorized to access the platform.",
-  "tooManyPeople": "Access is temporarily unavailable due to high demand. Try again in a few minutes."
+  "tooManyPeople": "Access is temporarily unavailable due to high demand. Try again in a few minutes.",
+  "wrongCode": "Incorrect code.",
+  "codeOver": "This code has expired. Request a new one.",
+  "anotherAccount": "This account is not connected to the one registered here. Use the one you logged in with before."
 }

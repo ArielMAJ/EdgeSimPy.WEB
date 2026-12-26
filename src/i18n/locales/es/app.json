@@ -134,15 +134,20 @@
     "gaveUp": "El acceso con {{who}} no se completó.",
     "beginAgain": "Esta solicitud de acceso no es válida o expiró. Comience de nuevo.",
     "alreadyHere": "Usted ya tiene una cuenta",
-    "alreadyHereWhy": "{{email}} ya está registrado. Ingrese la contraseña de la cuenta para conectarla a su cuenta {{who}}. Sus datos no cambiarán.",
+    "alreadyHereWhy": "{{email}} ya está registrado. Para conectar su cuenta {{who}}, confirme que la cuenta es suya. Sus datos no cambiarán.",
     "passwordHere": "Contraseña de EdgeSimPy.Web",
     "connectBoth": "Conectar cuentas",
     "connected": "Su cuenta {{who}} fue conectada.",
     "disconnected": "Su cuenta {{who}} fue desconectada.",
     "account": "Cuenta {{who}}",
     "isItYou": "Confirme su identidad",
-    "isItYouWhy": "Ingrese la contraseña de {{email}} para conectar su cuenta {{who}}.",
-    "failed": "El acceso con {{who}} no está disponible temporalmente. Intente más tarde o use otro método de acceso."
+    "isItYouWhy": "Para conectar su cuenta {{who}} a {{email}}, confirme que la cuenta es suya.",
+    "failed": "El acceso con {{who}} no está disponible temporalmente. Intente más tarde o use otro método de acceso.",
+    "sendCode": "Recibir un código por correo",
+    "codeSent": "Código enviado a {{email}}. Revise también la carpeta de spam.",
+    "code": "Código",
+    "codeHint": "Ingrese el código enviado a {{email}}.",
+    "otherWay": "Usar otro método"
   },
   "notice": {
     "sent": "Correo enviado a {{email}}. Revise también la carpeta de spam.",
