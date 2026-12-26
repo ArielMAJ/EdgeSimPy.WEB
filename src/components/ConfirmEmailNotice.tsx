@@ -4,6 +4,7 @@ import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { mutations } from "@/lib/api";
 import { useCurrentUser } from "@/lib/data";
+import { emailWait, useEmailWait } from "@/lib/email-wait";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Button, Icon, Row, Text } from "./ui";
@@ -18,7 +19,10 @@ export function ConfirmEmailNotice() {
   const user = useCurrentUser().data;
   const send = useMutation({
     mutationFn: () => request(mutations.sendEmailConfirmation),
+    onSuccess: () => emailWait.start("confirm", user?.email),
+    onError: (error) => emailWait.learn("confirm", user?.email, error),
   });
+  const wait = useEmailWait("confirm", user?.email);
   if (!user || user.isEmailConfirmed) return null;
   return (
     <View
@@ -40,13 +44,12 @@ export function ConfirmEmailNotice() {
             ? t("notice.sent", { email: user.email })
             : t("notice.confirm", { email: user.email })}
         </Text>
-        {!send.isSuccess && (
-          <Button
-            label={t("notice.sendAgain")}
-            busy={send.isPending}
-            onPress={() => send.mutate()}
-          />
-        )}
+        <Button
+          label={t("notice.sendAgain")}
+          wait={wait}
+          busy={send.isPending}
+          onPress={() => send.mutate()}
+        />
       </Row>
     </View>
   );

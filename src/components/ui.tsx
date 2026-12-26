@@ -28,6 +28,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ApiError } from "@/lib/api";
 import { useCurrentUser } from "@/lib/data";
+import { clock } from "@/lib/email-wait";
 import { Term, TermName, explain } from "@/lib/glossary";
 import {
   RADIUS,
@@ -233,6 +234,7 @@ export function Button({
   busy,
   iconOnly,
   roomy,
+  wait = 0,
   faces,
 }: {
   label: string;
@@ -251,12 +253,14 @@ export function Button({
   iconOnly?: boolean;
   /** For pages with a single thing to do */
   roomy?: boolean;
+  /** Seconds until it can be pressed, which it counts */
+  wait?: number;
   /** Everything it can show, when it answers in its own place. `label` is the one now */
   faces?: { label: string; icon: IconName }[];
 }) {
   const theme = useTheme();
   const height = useControlHeight();
-  const inactive = disabled || busy;
+  const inactive = disabled || busy || wait > 0;
   const color = brand
     ? brand.ink
     : kind === "main"
@@ -325,7 +329,48 @@ export function Button({
       ) : (
         !iconOnly && <Swap text={label}>{name}</Swap>
       )}
+      <Countdown seconds={wait} color={color} />
     </Pressable>
+  );
+}
+
+const COUNTDOWN_WIDTH = 42;
+
+/** Beside the name of a button. It opens and closes little by little. */
+function Countdown({ seconds, color }: { seconds: number; color: string }) {
+  const open = useSmooth(seconds > 0 ? 1 : 0);
+  // While it closes, the last one that it had
+  const last = useRef(0);
+  if (seconds > 0) last.current = seconds;
+  if (!last.current) return null;
+  return (
+    <Animated.View
+      aria-hidden
+      style={{
+        overflow: "hidden",
+        opacity: open,
+        // With the space that the button leaves between its parts
+        marginLeft: open.interpolate({
+          inputRange: [0, 1],
+          outputRange: [-6, 0],
+        }),
+        width: open.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0, COUNTDOWN_WIDTH],
+        }),
+      }}
+    >
+      <Text
+        numberOfLines={1}
+        style={{
+          width: COUNTDOWN_WIDTH,
+          color,
+          fontVariant: ["tabular-nums"],
+        }}
+      >
+        {clock(seconds || 1)}
+      </Text>
+    </Animated.View>
   );
 }
 

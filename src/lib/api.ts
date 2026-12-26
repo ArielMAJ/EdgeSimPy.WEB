@@ -22,7 +22,9 @@ export class ApiError extends Error {
     message: string,
     readonly code: string,
     /** `REPLACED` when the login ended because of another one */
-    readonly reason?: string
+    readonly reason?: string,
+    /** How long to wait, when it was too much */
+    readonly seconds = 0
   ) {
     super(message);
   }
@@ -55,7 +57,8 @@ export async function graphql<T>(
     throw new ApiError(
       translateServer(error.message),
       error.code,
-      error.reason
+      error.reason,
+      Number(/\bWait (\d+) seconds/.exec(error.message)?.[1] ?? 0)
     );
   }
   if (!result?.data) {

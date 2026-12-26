@@ -11,6 +11,7 @@ import {
 } from "react";
 import { accountOf } from "./account-of";
 import { ApiError, graphql, mutations } from "./api";
+import { emailWait } from "./email-wait";
 import { tokenStorage } from "./token-storage";
 
 type Ending = "expired" | "elsewhere";
@@ -113,6 +114,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       await graphql(mutations.register, {
         input: { fullName: fullName.trim(), email: email.trim(), password },
       });
+      // The first link was sent now
+      emailWait.start("confirm", email);
     },
     []
   );
