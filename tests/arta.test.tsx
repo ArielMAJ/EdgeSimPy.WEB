@@ -396,6 +396,32 @@ describe("the ARTA account in the page of the account", () => {
     expect(asked("disconnectLogin")).toEqual([{ provider: "google" }]);
   });
 
+  it("lets one of many go without a password, and keeps the last", async () => {
+    const google = { ...arta, authorizeUrl: "https://arta.test/google" };
+    answer({
+      loginOptions: { password: true, arta, google },
+      connectedLogins: { providers: ["google", "arta"], hasPassword: false },
+      disconnectLogin: true,
+    });
+    await openApp("/account");
+    expect(page()).not.toContain("your only login method");
+    answer({ connectedLogins: { providers: ["arta"], hasPassword: false } });
+    await press("Disconnect Google account");
+    await settle();
+    expect(asked("disconnectLogin")).toEqual([{ provider: "google" }]);
+    expect(page()).toContain("This is your only login method. Connect another");
+    await press("Disconnect ARTA account");
+    expect(asked("disconnectLogin")).toHaveLength(1);
+  });
+
+  it("doesn't count one that is off", async () => {
+    answer({
+      connectedLogins: { providers: ["google", "arta"], hasPassword: false },
+    });
+    await openApp("/account");
+    expect(page()).toContain("This is your only login method.");
+  });
+
   it("goes to GitHub too, and is connected to it", async () => {
     const github = { ...arta, authorizeUrl: "https://arta.test/github" };
     answer({ loginOptions: { password: true, arta: null, github } });

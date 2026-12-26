@@ -69,7 +69,7 @@
   "paperTooLong": "El texto supera el límite de {{count}} caracteres.",
   "wrongPassword": "Contraseña incorrecta.",
   "artaTaken": "Esta cuenta ya está conectada a otro usuario.",
-  "passwordFirst": "Defina una contraseña antes de desconectar su único método de acceso.",
+  "passwordFirst": "Este es su único método de acceso. Conecte otra cuenta o cree una contraseña para desconectarlo.",
   "artaTooLate": "Esta solicitud de acceso expiró o ya fue utilizada. Intente de nuevo.",
   "artaOff": "Este método de acceso no está disponible.",
   "noEmailThere": "Esta cuenta no proporciona una dirección de correo. Use otro método de acceso.",

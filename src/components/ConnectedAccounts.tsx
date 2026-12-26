@@ -31,15 +31,13 @@ function Outside({
   provider,
   login,
   isConnected,
-  withPassword,
-  sendsEmails,
+  onlyOne,
 }: {
   provider: Provider;
   login: ArtaLogin;
   isConnected: boolean;
-  /** Without one, what is connected can be the only way in */
-  withPassword: boolean;
-  sendsEmails: boolean;
+  /** Why it stays, when nothing else opens the account */
+  onlyOne?: string;
 }) {
   const { t } = useTranslation();
   const { account, request } = useSession();
@@ -61,11 +59,7 @@ function Outside({
       mark={<ProviderMark provider={provider} size={MARK} />}
       isOn={isConnected}
       state={t(isConnected ? "connected.on" : "connected.off")}
-      why={
-        isConnected && !withPassword
-          ? t(sendsEmails ? "connected.onlyOne" : "connected.onlyOneNow")
-          : undefined
-      }
+      why={onlyOne}
     >
       <Button
         label={t(isConnected ? "connected.disconnect" : "connected.connect")}
@@ -73,7 +67,7 @@ function Outside({
           isConnected ? "connected.disconnectThis" : "connected.connectThis",
           { name }
         )}
-        disabled={isConnected && !withPassword}
+        disabled={!!onlyOne}
         busy={busy || disconnect.isPending}
         onPress={isConnected ? () => disconnect.mutate() : go}
       />
@@ -116,6 +110,17 @@ function Accounts({
   const withPassword = options.password && logins.hasPassword;
   const sendsEmails = useIHave("emails");
   const email = user.data?.email;
+  // Only the ones that are on open the account
+  const usable = providers.filter(({ provider }) =>
+    logins.providers.includes(provider)
+  );
+  const canAddPassword = options.password && !!sendsEmails;
+  const onlyOne =
+    providers.length > 1
+      ? t(canAddPassword ? "connected.onlyOne" : "connected.onlyOneOther")
+      : t(
+          canAddPassword ? "connected.onlyOnePassword" : "connected.onlyOneNow"
+        );
   // By email, so that whoever finds this page open doesn't choose one
   const addPassword = useMutation({
     mutationFn: () => graphql(mutations.requestPasswordReset, { email }),
@@ -177,8 +182,13 @@ function Accounts({
             provider={provider}
             login={login}
             isConnected={logins.providers.includes(provider)}
-            withPassword={withPassword}
-            sendsEmails={!!sendsEmails}
+            onlyOne={
+              !withPassword &&
+              usable.length === 1 &&
+              usable[0].provider === provider
+                ? onlyOne
+                : undefined
+            }
           />
         ))}
       </View>
@@ -213,24 +223,27 @@ function Line({
         borderTopColor: theme.edge,
       }}
     >
-      <Row gap={12}>
-        {mark}
-        <View style={{ flex: 1, gap: 1 }}>
-          <Text kind="strong">{name}</Text>
-          <Row gap={5}>
-            {isOn && (
-              <Icon name="check-circle" color={theme.onTime} size={13} />
-            )}
-            <Text
-              kind="small"
-              tone="muted"
-              numberOfLines={1}
-              style={{ flexShrink: 1 }}
-            >
-              {state}
-            </Text>
-          </Row>
-        </View>
+      <Row gap={12} wrap>
+        {/* On a narrow phone, a long button goes below */}
+        <Row gap={12} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 130 }}>
+          {mark}
+          <View style={{ flex: 1, gap: 1 }}>
+            <Text kind="strong">{name}</Text>
+            <Row gap={5}>
+              {isOn && (
+                <Icon name="check-circle" color={theme.onTime} size={13} />
+              )}
+              <Text
+                kind="small"
+                tone="muted"
+                numberOfLines={1}
+                style={{ flexShrink: 1 }}
+              >
+                {state}
+              </Text>
+            </Row>
+          </View>
+        </Row>
         {children}
       </Row>
       {why && (
