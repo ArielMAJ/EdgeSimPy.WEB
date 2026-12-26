@@ -396,6 +396,16 @@ describe("the ARTA account in the page of the account", () => {
     expect(asked("disconnectLogin")).toEqual([{ provider: "google" }]);
   });
 
+  it("goes to GitHub too, and is connected to it", async () => {
+    const github = { ...arta, authorizeUrl: "https://arta.test/github" };
+    answer({ loginOptions: { password: true, arta: null, github } });
+    await begin("/scenarios", outside, "GitHub");
+    expect(sentTo()).toMatchObject({ page: github.authorizeUrl });
+    answer({ connectedLogins: { providers: ["github"], hasPassword: true } });
+    await openApp("/account");
+    expect(names("button")).toContain("Disconnect GitHub account");
+  });
+
   it("isn't connected to someone else who logged in meanwhile", async () => {
     const back = await begin("/account", {});
     await openApp(back, { account: 9 });

@@ -12,7 +12,7 @@ import { toast } from "@/lib/toasts";
 /** In the font that Google asks for. The one of the app stays until it loads */
 const GOOGLE_FONT = "GoogleSans-Medium";
 
-/** Goes to Google, Apple or ARTA, to log in or to connect the account of who is here. */
+/** Goes to Google, Apple, GitHub or ARTA, to log in or to connect the account of who is here. */
 export function useGoTo(
   provider: Provider,
   login: ArtaLogin,
