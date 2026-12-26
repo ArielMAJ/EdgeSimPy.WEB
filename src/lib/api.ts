@@ -379,9 +379,11 @@ export const mutations = {
   login: `mutation ($input: LoginRequestInput!) {
     loginRequest(input: $input) { accessToken expiresAt } }`,
   openWithArta: `mutation ($input: ArtaInput!) {
-    openWithArta(input: $input) { login { accessToken } ticket email } }`,
-  connectArta: `mutation ($ticket: String!, $password: String!) {
-    connectArta(ticket: $ticket, password: $password) { accessToken } }`,
+    openWithArta(input: $input) { login { accessToken } ticket email ways } }`,
+  connectArta: `mutation ($ticket: String!, $password: String, $emailCode: String, $input: ArtaInput) {
+    connectArta(ticket: $ticket, password: $password, emailCode: $emailCode, input: $input) {
+      accessToken } }`,
+  sendConnectCode: `mutation ($ticket: String!) { sendConnectCode(ticket: $ticket) }`,
   disconnectLogin:
     "mutation ($provider: String!) { disconnectLogin(provider: $provider) }",
   logOut: "mutation { logOut }",
