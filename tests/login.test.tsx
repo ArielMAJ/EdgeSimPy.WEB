@@ -324,6 +324,9 @@ describe("the links that come by email", () => {
     expect(page()).toContain("Confirm your email to run simulations.");
     await press("Resend");
     expect(page()).toContain("Email sent to ana@example.com");
-    expect(names("[role=button]")).not.toContain("Resend");
+    // Another one only after a minute
+    expect(
+      document.querySelector("[role=button][aria-label=Resend]")
+    ).toMatchObject({ ariaDisabled: "true" });
   });
 });
