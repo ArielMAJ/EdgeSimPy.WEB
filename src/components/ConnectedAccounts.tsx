@@ -6,6 +6,7 @@ import { useGoTo } from "@/components/auth/ProviderButton";
 import { ProviderMark } from "@/components/auth/ProviderMark";
 import { Button, Fetched, Icon, Panel, Row, Text } from "@/components/ui";
 import { graphql, mutations, queries } from "@/lib/api";
+import { emailWait, useEmailWait } from "@/lib/email-wait";
 import type { ArtaLogin } from "@/lib/arta";
 import {
   type LoginOptions,
@@ -124,8 +125,13 @@ function Accounts({
   // By email, so that whoever finds this page open doesn't choose one
   const addPassword = useMutation({
     mutationFn: () => graphql(mutations.requestPasswordReset, { email }),
-    onError: (problem) => toast.show(problem.message),
+    onSuccess: () => emailWait.start("reset", email),
+    onError: (problem) => {
+      emailWait.learn("reset", email, problem);
+      toast.show(problem.message);
+    },
   });
+  const wait = useEmailWait("reset", email);
   return (
     <Panel>
       <View style={{ gap: 2 }}>
@@ -170,6 +176,7 @@ function Accounts({
                     ? "notice.sendAgain"
                     : "connected.addPassword"
                 )}
+                wait={wait}
                 busy={addPassword.isPending}
                 onPress={() => addPassword.mutate()}
               />

@@ -6,6 +6,7 @@ import { View } from "react-native";
 import { Reveal } from "@/components/motion";
 import { Button, Notice, Text } from "@/components/ui";
 import { graphql, mutations } from "@/lib/api";
+import { emailWait, useEmailWait } from "@/lib/email-wait";
 import type { Pending } from "@/lib/arta";
 import { useLoginOptions, useSomeHave } from "@/lib/data";
 import { NAMES, PROVIDERS } from "@/lib/providers";
@@ -59,14 +60,19 @@ export function ProveIt({
     },
     onError: (error) => toast.show(error.message),
   });
+  const wait = useEmailWait("code", email);
   const sending = useMutation({
     mutationFn: () => graphql(mutations.sendConnectCode, { ticket }),
     onSuccess: () => {
       setIsSent(true);
+      emailWait.start("code", email);
       setCode("");
       toast.show(t("arta.codeSent", { email }), "info");
     },
-    onError: (error) => toast.show(error.message),
+    onError: (error) => {
+      emailWait.learn("code", email, error);
+      toast.show(error.message);
+    },
   });
 
   const others = PROVIDERS.filter(
@@ -155,6 +161,7 @@ export function ProveIt({
           roomy
           kind={!isSent && !withPassword && !others.length ? "main" : undefined}
           label={isSent ? t("notice.sendAgain") : t("arta.sendCode")}
+          wait={wait}
           busy={sending.isPending}
           onPress={() => sending.mutate()}
         />
