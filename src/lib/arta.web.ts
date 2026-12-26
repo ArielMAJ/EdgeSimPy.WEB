@@ -16,7 +16,7 @@ const written = (bytes: Uint8Array) =>
 const random = () => written(crypto.getRandomValues(new Uint8Array(32)));
 
 /**
- * Goes to ARTA, to Google or to Apple, and all of them come back to `PAGE`. What stays in this tab proves that
+ * Goes to ARTA, to Google, to Apple or to GitHub, and all of them come back to `PAGE`. What stays in this tab proves that
  * it was here that the login began: without it, nobody can use the address that comes back.
  */
 export async function goToArta(

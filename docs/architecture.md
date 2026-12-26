@@ -40,13 +40,13 @@ flowchart LR
 - **`i18n`** has English, Portuguese and Spanish, also for the errors of the server.
 - Files that end in `.web` are the version for browsers of what phones do in another way, such as the code editor.
 
-### Logging in with ARTA, Google or Apple
+### Logging in with ARTA, Google, Apple or GitHub
 
 ```mermaid
 sequenceDiagram
     participant Person
     participant App
-    participant ARTA as Page of ARTA, Google or Apple
+    participant ARTA as Page of ARTA, Google, Apple or GitHub
     participant BFF
     Person->>App: Continue with one of them
     App->>App: keeps two secrets of this login in the tab
@@ -66,7 +66,7 @@ sequenceDiagram
 
 `/login/arta` opened without a code begins the login, which is how the list of apps of ARTA opens this one.
 
-The app never talks to Google or Apple. It sends the person to the site of ARTA, which goes on to them and comes back to this same page,
+The app never talks to Google, Apple or GitHub. It sends the person to the site of ARTA, which goes on to them and comes back to this same page,
 so only ARTA.SSO has their keys.
 
 Each button is only there when the panel of ARTA.SSO turns it on. The phones don't have them yet.
