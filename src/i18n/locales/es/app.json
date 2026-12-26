@@ -121,7 +121,9 @@
     "disconnectThis": "Desconectar {{name}}",
     "addPassword": "Crear contraseña",
     "passwordSent": "Enviamos un enlace a {{email}} para definir su contraseña. Después, deberá iniciar sesión nuevamente.",
-    "onlyOne": "Este es su único método de acceso. Cree una contraseña para desconectarlo.",
+    "onlyOne": "Este es su único método de acceso. Conecte otra cuenta o cree una contraseña para desconectarlo.",
+    "onlyOnePassword": "Este es su único método de acceso. Cree una contraseña para desconectarlo.",
+    "onlyOneOther": "Este es su único método de acceso. Conecte otra cuenta para desconectarlo.",
     "onlyOneNow": "Este es su único método de acceso y no puede desconectarse."
   },
   "arta": {
