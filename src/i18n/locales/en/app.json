@@ -121,7 +121,9 @@
     "disconnectThis": "Disconnect {{name}}",
     "addPassword": "Add password",
     "passwordSent": "We sent a link to {{email}} to set your password. You will need to log in again afterwards.",
-    "onlyOne": "This is your only login method. Add a password to disconnect it.",
+    "onlyOne": "This is your only login method. Connect another one or add a password to disconnect it.",
+    "onlyOnePassword": "This is your only login method. Add a password to disconnect it.",
+    "onlyOneOther": "This is your only login method. Connect another one to disconnect it.",
     "onlyOneNow": "This is your only login method and cannot be disconnected."
   },
   "arta": {

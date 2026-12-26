@@ -69,7 +69,7 @@
   "paperTooLong": "The text exceeds the limit of {{count}} characters.",
   "wrongPassword": "Incorrect password.",
   "artaTaken": "This account is already connected to another user.",
-  "passwordFirst": "Set a password before disconnecting your only login method.",
+  "passwordFirst": "This is your only login method. Connect another one or add a password to disconnect it.",
   "artaTooLate": "This login request has expired or was already used. Please try again.",
   "artaOff": "This login method is not available.",
   "noEmailThere": "This account does not provide an email address. Use another login method.",
