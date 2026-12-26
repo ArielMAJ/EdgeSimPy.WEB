@@ -110,7 +110,7 @@ describe("logging in with ARTA", () => {
     });
     answer({ openWithArta: missing });
     await openApp(back, outside);
-    expect(page()).toContain("to connect it to your Google account");
+    expect(page()).toContain("To connect your Google account");
 
     const again = await begin("/scenarios", outside, "Google");
     await openApp(
@@ -169,6 +169,87 @@ describe("logging in with ARTA", () => {
       password: "secret",
     });
     expect(address()).toBe("/");
+  });
+
+  describe("when the account here has no password", () => {
+    const google = {
+      authorizeUrl: "https://arta.test/external/google",
+      clientId: "us",
+    };
+    const waiting = { ...missing, ways: ["google", "email"] };
+    beforeEach(() =>
+      answer({
+        loginOptions: { password: true, arta, google },
+        openWithArta: waiting,
+        connectArta: { accessToken: tokenOf(7) },
+        sendConnectCode: true,
+      })
+    );
+
+    /** Logs in with ARTA, and goes to Google to show that the account is theirs */
+    const proveWithGoogle = async () => {
+      await openApp(await begin(), outside);
+      expect(page()).toContain("confirm that the account is yours");
+      expect(page()).not.toContain("EdgeSimPy.Web password");
+      await press("Continue with Google");
+      expect(sentTo().page).toBe(google.authorizeUrl);
+      return `/login/arta?code=google-code&state=${sentTo().state}`;
+    };
+
+    it("connects with the login that already opens it", async () => {
+      await openApp(await proveWithGoogle(), outside);
+      const [sent] = asked("connectArta");
+      expect(sent).toMatchObject({
+        ticket: "the-ticket",
+        input: { code: "google-code", redirectUri: HERE },
+      });
+      expect(sent.password).toBeUndefined();
+      // This login only connects the other, and isn't one by itself
+      expect(asked("openWithArta")).toHaveLength(1);
+      expect(address()).toBe("/");
+      expect(page()).toContain("Your ARTA account was connected.");
+    });
+
+    it("lets who chose the wrong account try again", async () => {
+      answer({
+        connectArta: refusal(
+          "BAD_USER_INPUT",
+          "That account doesn't open the one that is already here."
+        ),
+      });
+      const back = await proveWithGoogle();
+      await openApp(back, outside);
+      expect(page()).toContain("Use the one you logged in with before");
+      expect(names("button")).toContain("Continue with Google");
+      expect(localStorage.getItem(SESSION)).toBe(null);
+      await press("Continue with Google");
+      const again = `/login/arta?error=access_denied&state=${sentTo().state}`;
+      await openApp(again, outside);
+      expect(page()).toContain("Login with Google was not completed");
+      expect(names("button")).toContain("Email me a code");
+    });
+
+    it("connects with a code sent by email", async () => {
+      await openApp(await begin(), outside);
+      await press("Email me a code");
+      expect(asked("sendConnectCode")).toEqual([{ ticket: "the-ticket" }]);
+      expect(page()).toContain(`Enter the code sent to ${ana.email}`);
+      expect(isDisabled("Connect accounts")).toBe(true);
+      answer({
+        connectArta: refusal("UNAUTHENTICATED", "This code is wrong."),
+      });
+      await type("Code", "000 000");
+      await press("Connect accounts");
+      expect(page()).toContain("Incorrect code.");
+      answer({ connectArta: { accessToken: tokenOf(7) } });
+      await type("Code", "048 213");
+      await press("Connect accounts");
+      expect(asked("connectArta").at(-1)).toEqual({
+        ticket: "the-ticket",
+        emailCode: "048213",
+      });
+      expect(address()).toBe("/");
+    });
   });
 
   it("doesn't take a login that didn't begin here", async () => {

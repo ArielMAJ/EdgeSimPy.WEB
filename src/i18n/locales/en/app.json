@@ -134,15 +134,20 @@
     "gaveUp": "Login with {{who}} was not completed.",
     "beginAgain": "This login request is invalid or has expired. Please start again.",
     "alreadyHere": "You already have an account",
-    "alreadyHereWhy": "{{email}} is already registered. Enter the account password to connect it to your {{who}} account. Your data will not change.",
+    "alreadyHereWhy": "{{email}} is already registered. To connect your {{who}} account to it, confirm that the account is yours. Your data will not change.",
     "passwordHere": "EdgeSimPy.Web password",
     "connectBoth": "Connect accounts",
     "connected": "Your {{who}} account was connected.",
     "disconnected": "Your {{who}} account was disconnected.",
     "account": "{{who}} account",
     "isItYou": "Confirm your identity",
-    "isItYouWhy": "Enter the password for {{email}} to connect your {{who}} account.",
-    "failed": "Login with {{who}} is temporarily unavailable. Try again later or use another login method."
+    "isItYouWhy": "To connect your {{who}} account to {{email}}, confirm that the account is yours.",
+    "failed": "Login with {{who}} is temporarily unavailable. Try again later or use another login method.",
+    "sendCode": "Email me a code",
+    "codeSent": "Code sent to {{email}}. Please also check your spam folder.",
+    "code": "Code",
+    "codeHint": "Enter the code sent to {{email}}.",
+    "otherWay": "Use another method"
   },
   "notice": {
     "sent": "Email sent to {{email}}. Please also check your spam folder.",

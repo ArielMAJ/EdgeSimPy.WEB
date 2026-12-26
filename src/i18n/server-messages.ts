@@ -27,6 +27,9 @@ const counted = (key: CountedKey) => (count: string) =>
 const MESSAGES: [RegExp, Translation][] = [
   [/^Invalid email or password/, "wrongLogin"],
   [/^This password is wrong/, "wrongPassword"],
+  [/^This code is wrong/, "wrongCode"],
+  [/^This code expired/, "codeOver"],
+  [/^That account doesn't open the one/, "anotherAccount"],
   [/^This (ARTA )?account is already connected/, "artaTaken"],
   [/^Choose a password first, or/, "passwordFirst"],
   [/^This login took too long/, "artaTooLate"],
