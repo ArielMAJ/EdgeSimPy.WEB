@@ -79,5 +79,7 @@
   "tooManyPeople": "Access is temporarily unavailable due to high demand. Try again in a few minutes.",
   "wrongCode": "Incorrect code.",
   "codeOver": "This code has expired. Request a new one.",
-  "anotherAccount": "This account is not connected to the one registered here. Use the one you logged in with before."
+  "anotherAccount": "This account is not connected to the one registered here. Use the one you logged in with before.",
+  "requestOver": "This request has expired. Start the connection again from the assistant.",
+  "noAssistants": "Assistants are not available for this account."
 }

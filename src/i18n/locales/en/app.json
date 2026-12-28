@@ -126,6 +126,33 @@
     "onlyOneOther": "This is your only login method. Connect another one to disconnect it.",
     "onlyOneNow": "This is your only login method and cannot be disconnected."
   },
+  "connect": {
+    "title": "Authorize access",
+    "text": "{{name}} is requesting access to your account.",
+    "loading": "Loading request",
+    "destination": "Destination",
+    "account": "Account",
+    "allowChanges": "Allow changes",
+    "allowChangesTip": "When enabled, the assistant can create, edit, share and delete your scenarios and algorithms, and run simulations with your credits. When disabled, it can only view them.",
+    "onlyYours": "Authorize only requests that you started. You can revoke access at any time in Account.",
+    "allow": "Authorize",
+    "refuse": "Decline",
+    "done": "Request completed. You may close this page.",
+    "noRequest": "No pending request. Start the connection from the assistant."
+  },
+  "assistants": {
+    "title": "Assistants",
+    "tip": "In Claude, open Settings, then Connectors, add a custom connector and paste this address. Other assistants that support MCP work the same way. Administrative functions are not available to assistants.",
+    "text": "Connect Claude or another assistant to run and compare simulations.",
+    "copy": "Copy address",
+    "canChange": "Can view and make changes",
+    "onlyReads": "View only",
+    "used": "Last used: {{date}}",
+    "neverUsed": "Not used yet",
+    "end": "Revoke",
+    "endThis": "Revoke access for {{name}}",
+    "ended": "Access revoked: {{name}}"
+  },
   "arta": {
     "or": "or",
     "continue": "Continue with {{who}}",
@@ -646,10 +673,12 @@
     "except_one": "{{who}}, except {{count}} user",
     "except_other": "{{who}}, except {{count}} users",
     "names": {
-      "emails": "Emails"
+      "emails": "Emails",
+      "mcp": "Assistants (MCP)"
     },
     "descriptions": {
-      "emails": "Sends emails for account confirmation and password reset. When enabled, email confirmation is required to run simulations."
+      "emails": "Sends emails for account confirmation and password reset. When enabled, email confirmation is required to run simulations.",
+      "mcp": "Allows users to connect Claude and other assistants to their account. Disabling it interrupts all connections until it is enabled again."
     }
   },
   "hub": {

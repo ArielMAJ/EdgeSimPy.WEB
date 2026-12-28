@@ -14,6 +14,22 @@
       "destination": "https://edge-sim-py-web-bff.vercel.app/preview/:kind/:id"
     },
     {
+      "source": "/mcp",
+      "destination": "https://edge-sim-py-web-bff.vercel.app/mcp"
+    },
+    {
+      "source": "/oauth/:path*",
+      "destination": "https://edge-sim-py-web-bff.vercel.app/oauth/:path*"
+    },
+    {
+      "source": "/.well-known/:about(oauth-protected-resource|oauth-authorization-server)",
+      "destination": "https://edge-sim-py-web-bff.vercel.app/.well-known/:about"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/mcp",
+      "destination": "https://edge-sim-py-web-bff.vercel.app/.well-known/oauth-protected-resource/mcp"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

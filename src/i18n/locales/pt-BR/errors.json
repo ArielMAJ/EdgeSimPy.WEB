@@ -84,5 +84,7 @@
   "tooManyPeople": "Acesso temporariamente indisponível devido à alta demanda. Tente novamente em alguns minutos.",
   "wrongCode": "Código incorreto.",
   "codeOver": "Este código expirou. Solicite outro.",
-  "anotherAccount": "Esta conta não está conectada à que está cadastrada aqui. Use aquela com que você entrou antes."
+  "anotherAccount": "Esta conta não está conectada à que está cadastrada aqui. Use aquela com que você entrou antes.",
+  "requestOver": "Esta solicitação expirou. Inicie a conexão novamente pelo assistente.",
+  "noAssistants": "Assistentes não estão disponíveis para esta conta."
 }
