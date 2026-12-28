@@ -25,7 +25,7 @@ interface Connected {
   hasPassword: boolean;
 }
 
-const MARK = 40;
+export const MARK = 40;
 
 /** An account of somewhere else that can log in to this one. */
 function Outside({
@@ -204,7 +204,7 @@ function Accounts({
 }
 
 /** One way to log in, with its state and what can be done about it. */
-function Line({
+export function Line({
   name,
   mark,
   isOn,

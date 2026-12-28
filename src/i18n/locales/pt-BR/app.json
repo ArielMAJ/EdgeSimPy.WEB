@@ -132,6 +132,33 @@
     "onlyOneOther": "Esta é sua única forma de acesso. Conecte outra conta para desconectá-la.",
     "onlyOneNow": "Esta é sua única forma de acesso e não pode ser desconectada."
   },
+  "connect": {
+    "title": "Autorizar acesso",
+    "text": "{{name}} está solicitando acesso à sua conta.",
+    "loading": "Carregando solicitação",
+    "destination": "Destino",
+    "account": "Conta",
+    "allowChanges": "Permitir alterações",
+    "allowChangesTip": "Quando ativado, o assistente pode criar, editar, compartilhar e excluir seus cenários e algoritmos, além de executar simulações com seus créditos. Quando desativado, pode apenas visualizá-los.",
+    "onlyYours": "Autorize somente solicitações iniciadas por você. O acesso pode ser revogado a qualquer momento em Conta.",
+    "allow": "Autorizar",
+    "refuse": "Recusar",
+    "done": "Solicitação concluída. Você pode fechar esta página.",
+    "noRequest": "Nenhuma solicitação pendente. Inicie a conexão pelo assistente."
+  },
+  "assistants": {
+    "title": "Assistentes",
+    "tip": "No Claude, abra Configurações, depois Conectores, adicione um conector personalizado e cole este endereço. Outros assistentes compatíveis com MCP funcionam da mesma forma. Funções administrativas não estão disponíveis para assistentes.",
+    "text": "Conecte o Claude ou outro assistente para executar e comparar simulações.",
+    "copy": "Copiar endereço",
+    "canChange": "Pode visualizar e alterar",
+    "onlyReads": "Somente visualização",
+    "used": "Último uso: {{date}}",
+    "neverUsed": "Ainda não utilizado",
+    "end": "Revogar",
+    "endThis": "Revogar o acesso de {{name}}",
+    "ended": "Acesso revogado: {{name}}"
+  },
   "arta": {
     "or": "ou",
     "continue": "Continuar com {{who}}",
@@ -664,10 +691,12 @@
     "except_other": "{{who}}, exceto {{count}} usuários",
     "except_zero": "{{who}}, exceto {{count}} usuários",
     "names": {
-      "emails": "E-mails"
+      "emails": "E-mails",
+      "mcp": "Assistentes (MCP)"
     },
     "descriptions": {
-      "emails": "Envia e-mails de confirmação de conta e redefinição de senha. Quando ativado, a confirmação do e-mail é obrigatória para executar simulações."
+      "emails": "Envia e-mails de confirmação de conta e redefinição de senha. Quando ativado, a confirmação do e-mail é obrigatória para executar simulações.",
+      "mcp": "Permite que os usuários conectem o Claude e outros assistentes à própria conta. A desativação interrompe todas as conexões até que o recurso seja reativado."
     }
   },
   "hub": {
