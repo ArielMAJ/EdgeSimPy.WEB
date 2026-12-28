@@ -222,6 +222,18 @@ const GRANT = "id email maxScenarios maxAlgorithms maxSavedRuns maxRunsAtOnce";
 const PERSON = "id name email credits scenarios savedRuns runsStarted joinedAt";
 const CREDIT_CHANGE = "id amount reason createdAt";
 
+/** An assistant that asks to act for the person */
+export interface ConnectionRequest {
+  name: string;
+  goesTo: string;
+  canChange: boolean;
+}
+
+export interface Connection extends ConnectionRequest {
+  id: string;
+  usedAt: string | null;
+}
+
 /** The most the services give at once */
 export const PAGE_SIZE = 100;
 
@@ -240,6 +252,10 @@ export const queries = {
     google { ${PLACE} } apple { ${PLACE} } github { ${PLACE} }
     registration } }`,
   connectedLogins: "{ connectedLogins { providers hasPassword } }",
+  assistantAddress: "{ assistantAddress }",
+  connections: "{ connections { id name goesTo canChange usedAt } }",
+  connectionRequest: `query ($request: String!) {
+    connectionRequest(request: $request) { name goesTo canChange } }`,
   activeFeatures: "{ activeFeatures }",
   features: `{ features { ${FEATURE} } }`,
   featureChanges: `query ($key: ID!) { featureChanges(key: $key) { ${FEATURE} } }`,
@@ -389,6 +405,9 @@ export const mutations = {
   sendConnectCode: `mutation ($ticket: String!) { sendConnectCode(ticket: $ticket) }`,
   disconnectLogin:
     "mutation ($provider: String!) { disconnectLogin(provider: $provider) }",
+  answerConnection: `mutation ($request: String!, $agrees: Boolean!, $canChange: Boolean!) {
+    answerConnection(request: $request, agrees: $agrees, canChange: $canChange) }`,
+  endConnection: "mutation ($id: ID!) { endConnection(id: $id) }",
   logOut: "mutation { logOut }",
   closeTip: "mutation ($tip: String!) { closeTip(tip: $tip) }",
   showAllTips: "mutation { showAllTips }",

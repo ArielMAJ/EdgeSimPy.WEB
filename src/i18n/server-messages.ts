@@ -38,6 +38,8 @@ const MESSAGES: [RegExp, Translation][] = [
   [/^An error occurred while logging in/, "logInFailed"],
   [/^Your session expired/, "expired"],
   [/^You logged in somewhere else/, () => i18n.t("auth.elsewhere")],
+  [/^This request expired\. Connect again/, "requestOver"],
+  [/^Assistants are not available/, "noAssistants"],
   [/^Log in to continue/, "logInFirst"],
   [/This password is too common/, "commonPassword"],
   [/^The login service is not available/, "loginDown"],

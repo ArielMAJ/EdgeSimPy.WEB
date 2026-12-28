@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { router, useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
+import { Assistants } from "@/components/Assistants";
 import { ConnectedAccounts } from "@/components/ConnectedAccounts";
 import { AskForMore } from "@/components/AskForMore";
 import { PreferencesPanel } from "@/components/Preferences";
@@ -94,6 +95,7 @@ export default function Account() {
             )}
           </Fetched>
           <ConnectedAccounts />
+          <Assistants />
           <PreferencesPanel />
         </View>
         {usage.data && usage.data.credits !== null && (

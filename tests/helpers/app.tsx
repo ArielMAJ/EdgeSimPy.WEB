@@ -102,6 +102,7 @@ const everything = { used: 1, limit: 10 };
 /** What every page needs, for an account without anything */
 const nothing = (): typeof answers => ({
   activeFeatures: ["emails"],
+  assistantAddress: null,
   currentUser: ana,
   closedTips: [],
   closeTip: true,
