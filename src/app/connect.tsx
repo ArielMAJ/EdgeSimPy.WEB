@@ -14,10 +14,10 @@ import { useSession } from "@/lib/session";
 
 /** An assistant, such as Claude, asks to use the account of who is here. */
 export default function Connect() {
-  const [secret] = useState(connectRequest.take);
+  const [asking] = useState(connectRequest.take);
   const { token } = useSession();
   if (token === undefined) return null;
-  return token === null ? <LogInFirst /> : <Request secret={secret} />;
+  return token === null ? <LogInFirst /> : <Request id={asking} />;
 }
 
 function LogInFirst() {
@@ -29,21 +29,21 @@ function LogInFirst() {
   return saved ? <Redirect href="/login" /> : null;
 }
 
-function Request({ secret }: { secret: string | null }) {
+function Request({ id }: { id: string | null }) {
   const { t } = useTranslation();
   const { request } = useSession();
   const user = useCurrentUser().data;
   const [canChange, setCanChange] = useState(true);
   const asked = useQuery({
-    queryKey: ["connectionRequest", secret],
-    enabled: !!secret,
+    queryKey: ["connectionRequest", id],
+    enabled: !!id,
     retry: false,
     staleTime: Infinity,
     queryFn: async () =>
       (
         await request<{ connectionRequest: ConnectionRequest }>(
           queries.connectionRequest,
-          { request: secret }
+          { request: id }
         )
       ).connectionRequest,
   });
@@ -53,7 +53,7 @@ function Request({ secret }: { secret: string | null }) {
         await request<{ answerConnection: string }>(
           mutations.answerConnection,
           {
-            request: secret,
+            request: id,
             agrees,
             canChange: agrees && canChange && !!asked.data?.canChange,
           }
@@ -64,7 +64,7 @@ function Request({ secret }: { secret: string | null }) {
       leaveForGood(address);
     },
   });
-  const problem = secret ? asked.error?.message : t("connect.noRequest");
+  const problem = id ? asked.error?.message : t("connect.noRequest");
   if (answer.isSuccess) {
     return (
       <AuthScreen title={t("connect.title")}>
