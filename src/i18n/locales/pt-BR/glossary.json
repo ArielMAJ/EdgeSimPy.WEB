@@ -28,6 +28,10 @@
       "title": "Faticanti",
       "text": "Opera em rodadas: o primeiro serviço de cada aplicação, depois o segundo, e assim por diante. Cada serviço vai para o provedor mais confiável do usuário e, em seguida, para o servidor mais próximo."
     },
+    "instant": {
+      "title": "Algoritmos instantâneos",
+      "text": "Versões em que os serviços iniciam imediatamente, sem tempo de download. No Thea, no Argos e no Faticanti, é o código original, sem alterações. Compare-as somente com outras versões instantâneas."
+    },
     "place": {
       "title": "Lugar",
       "text": "Um ponto da cidade com uma antena que atende os usuários próximos. As linhas entre os lugares são ligações de rede, e cada uma acrescenta atraso."
