@@ -1,12 +1,16 @@
 import type { Algorithm, RunInfo } from "../src/lib/api";
 import { findNextStep } from "../src/lib/next-step";
 
-const ALGORITHMS = [{ id: "ignis" }, { id: "thea" }] as Algorithm[];
+const ALGORITHMS = [
+  { id: "ignis", isInstant: false },
+  { id: "thea", isInstant: false },
+] as Algorithm[];
 const run = (id: string, algorithm: string, steps: number | null, city = "a") =>
   ({
     id,
     algorithm,
     algorithmId: algorithm,
+    isInstant: false,
     scenarioId: city,
     scenarioName: `City ${city}`,
     summary: steps === null ? null : { steps },
@@ -43,7 +47,10 @@ test("suggests nothing before the first result", () => {
 });
 
 test("knows the ones of the catalog by their name", () => {
-  const all = [{ id: "ignis" }, { id: "thea", name: "Thea" }] as Algorithm[];
+  const all = [
+    ALGORITHMS[0],
+    { ...ALGORITHMS[1], name: "Thea" },
+  ] as Algorithm[];
   const thea = { ...run("2", "custom", 60), algorithmId: "some-uuid" };
   const runs = [run("3", "ignis", 60), { ...thea, algorithmName: "Thea" }];
   expect(findNextStep(runs, all)).toMatchObject({
@@ -55,12 +62,14 @@ test("knows the ones of the catalog by their name", () => {
 test("doesn't mix the instant ones with the others", () => {
   const all = [
     ...ALGORITHMS,
-    { id: "ignis_instant" },
-    { id: "thea_instant", name: "Thea (instant)" },
+    { id: "ignis_fast", isInstant: true },
+    { id: "thea_fast", name: "Thea, fast", isInstant: true },
   ] as Algorithm[];
   const both = [run("2", "ignis", 60), run("1", "thea", 60)];
   expect(findNextStep(both, all)?.kind).toBe("compare");
-  expect(
-    findNextStep([run("3", "ignis_instant", 60), ...both], all)
-  ).toMatchObject({ kind: "try", algorithm: { id: "thea_instant" } });
+  const fast = { ...run("3", "ignis_fast", 60), isInstant: true };
+  expect(findNextStep([fast, ...both], all)).toMatchObject({
+    kind: "try",
+    algorithm: { id: "thea_fast" },
+  });
 });

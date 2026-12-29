@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { InstantLabel } from "./InstantLabel";
 import { Whose } from "@/components/Hub";
 import { Button, OptionCard, Row, Select, Text } from "@/components/ui";
 import { useDescribe } from "@/lib/algorithms/names";
@@ -59,7 +60,14 @@ export function AlgorithmPicker({
             key={algorithm.id}
             label={algorithm.name}
             hint={describe(algorithm)}
-            tip={isTerm(algorithm.id) ? algorithm.id : undefined}
+            badge={<InstantLabel of={algorithm} withTip={false} />}
+            tip={
+              isTerm(algorithm.id)
+                ? algorithm.id
+                : algorithm.isInstant
+                  ? "instant"
+                  : undefined
+            }
             value={chosen.some(({ id }) => id === algorithm.id)}
             onChange={(on) =>
               onChange(
@@ -141,7 +149,10 @@ function Saved({
           <Text kind="heading" numberOfLines={1}>
             {name}
           </Text>
-          <Whose of={algorithm} />
+          <Row gap={12} wrap>
+            <Whose of={algorithm} />
+            <InstantLabel of={algorithm} />
+          </Row>
         </View>
         <Button
           iconOnly

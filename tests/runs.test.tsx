@@ -187,14 +187,15 @@ describe("the list of simulations", () => {
 
   it("warns when only some of them include the downloads", async () => {
     const warning = "do not include download time";
-    let other = "Thea (instant)";
+    // By the flag. Anyone can choose any name for a copy
+    let other = { algorithmName: "My copy", isInstant: true };
     answer({
       run: ({ id }: { id: string }) =>
-        run(id === "r1" ? { id } : { id, algorithmName: other }),
+        run(id === "r1" ? { id } : { id, ...other }),
     });
     await openApp("/compare?ids=r1,r2");
     expect(page()).toContain(warning);
-    other = "Thea";
+    other = { algorithmName: "Not (instant)", isInstant: false };
     await openApp("/compare?ids=r1,r2");
     expect(page()).not.toContain(warning);
   });

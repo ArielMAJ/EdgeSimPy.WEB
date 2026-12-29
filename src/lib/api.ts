@@ -122,13 +122,15 @@ export interface RunInfo extends Shared {
   id: string;
   scenarioId: string;
   scenarioName: string;
-  /** An example, by its id, or `custom` */
+  /** `custom`, or the id of an example in the first ones */
   algorithm: string;
   /** To open it. It may have been deleted, or be private */
   algorithmId: string;
-  /** null for examples */
+  /** null in the first ones of the examples */
   algorithmName: string | null;
   algorithmVersion: number;
+  /** Whether its algorithm is */
+  isInstant: boolean;
   maxSteps: number;
   seed: number;
   status: RunStatus;
@@ -175,6 +177,8 @@ export interface Algorithm extends Shared {
   /** Of the code of others that it was adapted from, and where that code is */
   license: string | null;
   sourceUrl: string | null;
+  /** Services start without being downloaded, which the others include in their results */
+  isInstant: boolean;
   /** For an admin to show it to everyone. It already opens by its link */
   isWaiting: boolean;
   createdAt: string | null;
@@ -208,9 +212,9 @@ const SUMMARY =
   "steps servers services users placedServices requests answeredRequests lateRequests waitingRequests onTimeRate averageDelay moves averagePower seconds";
 const PAPER = "url title authors abstract";
 const PUBLICATION = `id status reason askedAt paper { ${PAPER} }`;
-const ALGORITHM = `id name description isExample latestVersion basedOn license sourceUrl isWaiting paper { ${PAPER} } createdAt updatedAt ${SHARED}`;
+const ALGORITHM = `id name description isExample latestVersion basedOn license sourceUrl isInstant isWaiting paper { ${PAPER} } createdAt updatedAt ${SHARED}`;
 const VERSION = "number note createdAt";
-const RUN = `id scenarioId scenarioName algorithm algorithmId algorithmName algorithmVersion ${SHARED} maxSteps seed status error createdAt summary { ${SUMMARY} }`;
+const RUN = `id scenarioId scenarioName algorithm algorithmId algorithmName algorithmVersion isInstant ${SHARED} maxSteps seed status error createdAt summary { ${SUMMARY} }`;
 
 const LIMITS =
   "maxAccounts maxScenarios maxAlgorithms maxSavedRuns maxRunsAtOnce maxRunsPerDayOverall startingCredits";

@@ -501,6 +501,8 @@ export const useCreateAlgorithm = () =>
       code: string;
       note?: string;
       basedOn?: string;
+      /** A copy of an instant one is instant too */
+      basedOnId?: string;
     };
   }>("createAlgorithm");
 export const useSaveVersion = () =>

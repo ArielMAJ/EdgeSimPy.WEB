@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
+import { InstantLabel } from "@/components/algorithms/InstantLabel";
 import { HubBar, NothingHere, Whose, useHub } from "@/components/Hub";
 import { Intro } from "@/components/Intro";
 import { ShareButton } from "@/components/Share";
@@ -106,6 +107,7 @@ function AlgorithmRow({
               {description}
             </Text>
           )}
+          <InstantLabel of={algorithm} withTip={false} />
           <Whose of={algorithm} />
         </View>
         <View style={{ alignItems: "flex-end" }}>
@@ -148,6 +150,7 @@ function Examples() {
           >
             <View style={{ gap: 2, flexGrow: 1 }}>
               <Text kind="heading">{example.name}</Text>
+              <InstantLabel of={example} />
               <Text tone="muted">{describe(example)}</Text>
               {example.paper && (
                 <Row gap={5} style={{ paddingTop: 4 }}>
