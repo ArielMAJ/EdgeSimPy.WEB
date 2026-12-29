@@ -116,9 +116,16 @@ function Editor({
   const save = (then?: "simulate") => {
     if (create.isPending || create.isSuccess) return;
     if (!name.trim()) return toast.show(t("algorithms.nameFirst"), "late");
-    const basedOn = examples.find(({ id }) => id === from)?.name;
+    const origin = examples.find(({ id }) => id === from);
     create.mutate(
-      { input: { name, description, code, ...(basedOn && { basedOn }) } },
+      {
+        input: {
+          name,
+          description,
+          code,
+          ...(origin && { basedOn: origin.name, basedOnId: origin.id }),
+        },
+      },
       {
         onSuccess: ({ id, latestVersion }) => {
           forget();

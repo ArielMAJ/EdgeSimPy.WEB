@@ -100,6 +100,21 @@ describe("the list of algorithms", () => {
     expect(address()).toBe("/algorithms/a1");
   });
 
+  it("says which ones are instant, also when the name does not", async () => {
+    const names = ["Closest", "Closest (instant)"];
+    const hidden: (string | null)[] = [];
+    for (const name of names) {
+      answer({ savedAlgorithms: [algorithm({ name, isInstant: true })] });
+      await openApp("/algorithms");
+      const label = [...document.querySelectorAll("[role=link] *")].find(
+        (one) => !one.children.length && one.textContent === "Instant"
+      );
+      hidden.push(label!.getAttribute("aria-hidden"));
+    }
+    // Screen readers hear it once
+    expect(hidden.map((it) => it === "true")).toEqual([false, true]);
+  });
+
   it("begins with nothing", async () => {
     answer({ savedAlgorithms: [], algorithms: [] });
     await openApp("/algorithms", phone);
@@ -413,6 +428,7 @@ describe("the code of an algorithm", () => {
       code: CODE,
       note: "Copy of Closest v3",
       basedOn: "Closest v3",
+      basedOnId: "a1",
     });
     expect(address()).toBe("/algorithms/a9");
     expect(page()).toContain("Copy created from Closest v3.");
@@ -444,6 +460,7 @@ describe("the code of an algorithm", () => {
           code: "x = 1",
           note: "Changed from Closest v3: faster",
           basedOn: "Closest v3",
+          basedOnId: "a1",
         },
       },
     ]);

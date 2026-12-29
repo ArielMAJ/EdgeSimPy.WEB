@@ -44,6 +44,7 @@ function useMakeCopy(algorithm: Algorithm, version: number) {
             code,
             note: note.slice(0, LONGEST.note),
             basedOn: from,
+            basedOnId: algorithm.id,
           },
         },
         {

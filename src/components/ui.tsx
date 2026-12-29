@@ -845,12 +845,15 @@ function Switch({ on }: { on: boolean }) {
 /** An option with its explanation, which can be chosen together with others. */
 export function OptionCard({
   label,
+  badge,
   hint,
   tip,
   value,
   onChange,
 }: {
   label: string;
+  /** Next to the label, and only seen: screen readers say the label */
+  badge?: ReactNode;
   hint: string;
   tip?: TermName | Term;
   value: boolean;
@@ -882,7 +885,10 @@ export function OptionCard({
       >
         <Row gap={10}>
           <Checkbox on={value} />
-          <Text kind="heading">{label}</Text>
+          <Text kind="heading" style={{ flexShrink: 1 }}>
+            {label}
+          </Text>
+          {badge}
         </Row>
         <Text kind="small" tone={value ? "ink" : "muted"}>
           {hint}

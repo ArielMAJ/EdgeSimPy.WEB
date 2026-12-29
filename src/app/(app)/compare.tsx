@@ -13,7 +13,6 @@ import {
   Text,
 } from "@/components/ui";
 import type { RunInfo, RunSummary } from "@/lib/api";
-import { isInstant } from "@/lib/algorithms/instant";
 import { useAlgorithmNames } from "@/lib/algorithms/names";
 import { useRunsById } from "@/lib/data";
 import { number } from "@/lib/format";
@@ -139,12 +138,7 @@ function Table({
   const comparable =
     new Set(runs.map((run) => `${run.scenarioId}-${run.summary.steps}`))
       .size === 1;
-  const isMixed =
-    new Set(
-      runs.map(({ algorithmName, algorithm }) =>
-        isInstant(algorithmName ?? algorithm)
-      )
-    ).size > 1;
+  const isMixed = new Set(runs.map(({ isInstant }) => isInstant)).size > 1;
   return (
     <>
       {!comparable && <Notice tone="late">{t("compare.different")}</Notice>}

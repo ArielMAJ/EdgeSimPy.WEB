@@ -5,6 +5,7 @@ import { Linking, Pressable, View } from "react-native";
 import { Actions } from "@/components/algorithms/Actions";
 import { CopyButton, isOwn } from "@/components/algorithms/Copy";
 import { History } from "@/components/algorithms/History";
+import { InstantLabel } from "@/components/algorithms/InstantLabel";
 import { Workbench } from "@/components/algorithms/Workbench";
 import { Whose } from "@/components/Hub";
 import { PaperDetails } from "@/components/Paper";
@@ -106,11 +107,15 @@ function Content({ algorithm }: { algorithm: Algorithm }) {
   const description = useDescribe()(algorithm);
   return (
     <>
-      {(!!description || algorithm.basedOn || !algorithm.mine) && (
+      {(!!description ||
+        algorithm.basedOn ||
+        algorithm.isInstant ||
+        !algorithm.mine) && (
         <View style={{ gap: 3 }}>
           {!!description && <Text tone="muted">{description}</Text>}
           <Row gap={12} wrap>
             <Whose of={algorithm} />
+            <InstantLabel of={algorithm} />
             {algorithm.basedOn && (
               <Text kind="small" tone="muted">
                 {t("algorithms.basedOn", { name: algorithm.basedOn })}
