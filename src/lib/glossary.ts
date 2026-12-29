@@ -44,6 +44,7 @@ export const GUIDE: {
       "thea",
       "argos",
       "faticanti",
+      "instant",
       "steps",
       "seed",
     ],

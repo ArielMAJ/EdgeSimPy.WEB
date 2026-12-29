@@ -185,6 +185,20 @@ describe("the list of simulations", () => {
     expect(page()).not.toContain("(best)");
   });
 
+  it("warns when only some of them include the downloads", async () => {
+    const warning = "do not include download time";
+    let other = "Thea (instant)";
+    answer({
+      run: ({ id }: { id: string }) =>
+        run(id === "r1" ? { id } : { id, algorithmName: other }),
+    });
+    await openApp("/compare?ids=r1,r2");
+    expect(page()).toContain(warning);
+    other = "Thea";
+    await openApp("/compare?ids=r1,r2");
+    expect(page()).not.toContain(warning);
+  });
+
   it("needs two that can still be seen to compare", async () => {
     answer({
       run: ({ id }: { id: string }) =>

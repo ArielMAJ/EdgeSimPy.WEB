@@ -28,6 +28,10 @@
       "title": "Faticanti",
       "text": "Works in rounds: the first service of every application, then the second, and so on. Each service goes to the user's most trusted provider, then to the closest server."
     },
+    "instant": {
+      "title": "Instant algorithms",
+      "text": "Versions in which services start immediately, without download time. In Thea, Argos and Faticanti, this is the original code, unchanged. Compare them only with other instant versions."
+    },
     "place": {
       "title": "Place",
       "text": "A point in the city with an antenna that serves nearby users. The lines between places are network links, each of which adds delay."
