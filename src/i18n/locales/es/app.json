@@ -305,6 +305,7 @@
     "chooseTwo": "Seleccione al menos dos simulaciones",
     "how": "Seleccione simulaciones completadas en su lista para compararlas.",
     "different": "Estas simulaciones usaron escenarios o cantidades de pasos diferentes. Sus resultados no son directamente comparables.",
+    "instant": "Algunos de estos algoritmos son instantáneos y no incluyen el tiempo de descarga. Sus resultados no son directamente comparables con los demás.",
     "best": "{{value}} (mejor)",
     "late": "Con retraso",
     "waiting": "En espera",
@@ -727,7 +728,11 @@
       "ignis": "Un agente por servicio selecciona el servidor más cercano con capacidad disponible.",
       "thea": "Ubica primero las aplicaciones más exigentes, considerando retraso, privacidad y energía.",
       "argos": "Asigna a cada usuario los servidores más cercanos de sus proveedores más confiables.",
-      "faticanti": "Ubica el primer servicio de cada aplicación, después el segundo, por confianza y distancia."
+      "faticanti": "Ubica el primer servicio de cada aplicación, después el segundo, por confianza y distancia.",
+      "ignis_instant": "Ignis, con servicios que inician de inmediato, sin tiempo de descarga.",
+      "thea_instant": "Código original de Thea, sin cambios. Los servicios inician de inmediato, sin tiempo de descarga.",
+      "argos_instant": "Código original de Argos, sin cambios. Los servicios inician de inmediato, sin tiempo de descarga.",
+      "faticanti_instant": "Código original de Faticanti, sin cambios. Los servicios inician de inmediato, sin tiempo de descarga."
     },
     "new": "Nuevo algoritmo",
     "loading": "Cargando algoritmos",

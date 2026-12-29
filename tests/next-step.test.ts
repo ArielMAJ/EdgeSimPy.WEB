@@ -41,3 +41,26 @@ test("suggests nothing before the first result", () => {
   expect(findNextStep([], ALGORITHMS)).toBeNull();
   expect(findNextStep([run("1", "ignis", null)], ALGORITHMS)).toBeNull();
 });
+
+test("knows the ones of the catalog by their name", () => {
+  const all = [{ id: "ignis" }, { id: "thea", name: "Thea" }] as Algorithm[];
+  const thea = { ...run("2", "custom", 60), algorithmId: "some-uuid" };
+  const runs = [run("3", "ignis", 60), { ...thea, algorithmName: "Thea" }];
+  expect(findNextStep(runs, all)).toMatchObject({
+    kind: "compare",
+    ids: ["3", "2"],
+  });
+});
+
+test("doesn't mix the instant ones with the others", () => {
+  const all = [
+    ...ALGORITHMS,
+    { id: "ignis_instant" },
+    { id: "thea_instant", name: "Thea (instant)" },
+  ] as Algorithm[];
+  const both = [run("2", "ignis", 60), run("1", "thea", 60)];
+  expect(findNextStep(both, all)?.kind).toBe("compare");
+  expect(
+    findNextStep([run("3", "ignis_instant", 60), ...both], all)
+  ).toMatchObject({ kind: "try", algorithm: { id: "thea_instant" } });
+});

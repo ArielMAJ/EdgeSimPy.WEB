@@ -17,6 +17,16 @@ export function useAlgorithmNames() {
     });
 }
 
+/** What the services say about the first ones, from before the texts here changed */
+const FIRST_WORDS: Record<string, string> = {
+  ignis: "One agent per service looks for the closest server with room.",
+  thea: "Places the most demanding applications first, weighing delay, privacy and power.",
+  argos:
+    "Gives each user the closest servers of the providers they trust the most.",
+  faticanti:
+    "Places the first service of every application, then the second, by trust and distance.",
+};
+
 /**
  * The ones that come with the system are described in the language of the app, unless an
  * admin wrote something else.
@@ -25,7 +35,9 @@ export function useDescribe() {
   const { t } = useTranslation();
   return ({ id, isExample, description }: Algorithm): string => {
     const key = `algorithms.hints.${id as "ignis"}` as const;
-    const isAsItCame = isExample && i18n.getFixedT("en")(key) === description;
+    const isAsItCame =
+      isExample &&
+      [i18n.getFixedT("en")(key), FIRST_WORDS[id]].includes(description);
     return isAsItCame ? t(key) : description;
   };
 }
